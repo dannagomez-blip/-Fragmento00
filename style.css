@@ -2580,3 +2580,14 @@ select.sim-form-control option {
     padding-bottom: 25px;
   }
 }
+@media (max-width: 768px) {
+    /* Fuerza visibilidad en móviles si el script de scroll falla */
+    .multimedia-section, 
+    .simulador-section, 
+    .muro-section, 
+    [data-sr-id] {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+}
