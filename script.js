@@ -77,7 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3. Intersection Observer para animaciones reveal al hacer scroll
   const revealElements = document.querySelectorAll('.reveal');
   const observerOptions = {
-    threshold: 0.15
+    threshold: 0.02,
+    rootMargin: '0px 0px -20px 0px'
   };
 
   const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -92,6 +93,13 @@ document.addEventListener('DOMContentLoaded', () => {
   revealElements.forEach(el => {
     revealObserver.observe(el);
   });
+
+  // Respaldo automático para evitar que contenedores grandes queden en opacity: 0 en móviles
+  setTimeout(() => {
+    revealElements.forEach(el => {
+      el.classList.add('visible');
+    });
+  }, 2000);
 
   // 4. Formulario de contacto unificado y validación
   const contactForm = document.getElementById('contactForm');
@@ -173,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const key = card.getAttribute('data-key');
       const imgEl = card.querySelector('img');
       const imgSrc = imgEl ? imgEl.getAttribute('src') : '';
-      
+
       if (typeof abrirSimModal === 'function') {
         abrirSimModal(key, imgSrc);
       }
