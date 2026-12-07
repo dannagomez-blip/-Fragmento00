@@ -476,15 +476,15 @@ body {
 
 @keyframes logoGlowBreath {
   0% {
-    filter: 
-      drop-shadow(0 0 5px rgba(255,255,255,0.6)) 
-      drop-shadow(0 0 14px rgba(200,120,255,0.45)) 
+    filter:
+      drop-shadow(0 0 5px rgba(255,255,255,0.6))
+      drop-shadow(0 0 14px rgba(200,120,255,0.45))
       drop-shadow(0 0 30px rgba(140,80,255,0.3));
   }
   100% {
-    filter: 
-      drop-shadow(0 0 8px rgba(255,255,255,0.85)) 
-      drop-shadow(0 0 22px rgba(200,120,255,0.65)) 
+    filter:
+      drop-shadow(0 0 8px rgba(255,255,255,0.85))
+      drop-shadow(0 0 22px rgba(200,120,255,0.65))
       drop-shadow(0 0 50px rgba(140,80,255,0.55));
   }
 }
@@ -966,11 +966,11 @@ body {
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(255, 0, 127, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-.qs-card-label { 
+.qs-card-label {
   display: inline-block !important;
-  font-family: monospace; 
-  font-size: 0.72rem; 
-  color: #ff007f; 
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: #ff007f;
   background: rgba(255, 0, 127, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 5px 14px;
@@ -1694,7 +1694,24 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 }
 
 @media (max-width: 768px) {
-  .scenarios-grid, .podcasts-row, .merch-grid, .social-row {
+  .reveal {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+  #contenido,
+  #contenido .landing-content,
+  #simulador,
+  .sim-contenedor-principal,
+  #muro,
+  #muro .landing-content {
+    opacity: 1 !important;
+    visibility: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .scenarios-grid, .podcasts-row, .merch-grid, .social-row, .social-cards-grid {
     grid-template-columns: 1fr !important;
     flex-direction: column !important;
   }
@@ -1733,11 +1750,11 @@ textarea.form-control { resize: vertical; min-height: 100px; }
     font-size: 0.9rem;
     padding: 0 15px;
   }
-  .contact-wrapper, .merch-panel { 
-    grid-template-columns: 1fr; 
-    flex-direction: column; 
+  .contact-wrapper, .merch-panel {
+    grid-template-columns: 1fr;
+    flex-direction: column;
   }
-  
+
   #sim-pov-opciones {
     grid-template-columns: 1fr !important;
   }
@@ -2031,7 +2048,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 }
 
 /* ==========================================================
-   REDES SOCIALES (REDESIRECCIÓN)
+   REDES SOCIALES (REDIRECCIÓN)
    ========================================================== */
 
 .social-cards-grid {
@@ -2247,12 +2264,12 @@ select.sim-form-control option {
   color: #ff007f;
 }
 
-.shape-tri { 
-  bottom: 40px; 
-  right: 40px; 
-  width: 120px; 
-  height: 120px; 
-  animation: none !important; 
+.shape-tri {
+  bottom: 40px;
+  right: 40px;
+  width: 120px;
+  height: 120px;
+  animation: none !important;
 }
 
 .footer-container {
@@ -2551,6 +2568,11 @@ select.sim-form-control option {
 }
 
 @media (max-width: 600px) {
+  .reveal {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
   .site-footer {
     padding: 50px 0 25px 0;
   }
@@ -2579,15 +2601,4 @@ select.sim-form-control option {
     gap: 16px;
     padding-bottom: 25px;
   }
-}
-@media (max-width: 768px) {
-    /* Fuerza visibilidad en móviles si el script de scroll falla */
-    .multimedia-section, 
-    .simulador-section, 
-    .muro-section, 
-    [data-sr-id] {
-        opacity: 1 !important;
-        visibility: visible !important;
-        transform: none !important;
-    }
 }
