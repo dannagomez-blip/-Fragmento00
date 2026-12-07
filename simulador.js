@@ -837,16 +837,5 @@
       }, 3000);
     } catch (e) {}
   };
-   const sr = ScrollReveal({
-    origin: 'bottom',
-    distance: '30px',
-    duration: 800,
-    reset: false,
-    mobile: true // Asegura que se active en navegadores móviles
-});
-
-sr.reveal('.multimedia-card, .simulador-container, .muro-container', { 
-    interval: 100 
-});
 
 })();
