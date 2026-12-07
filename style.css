@@ -18,6 +18,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -25,6 +27,7 @@ body {
   color: #ffffff;
   font-family: sans-serif;
   overflow-x: hidden;
+  max-width: 100%;
 }
 
 /* --- Pantalla de carga --- */
@@ -262,8 +265,8 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  padding: 25px 40px;
+  width: auto;
+  padding: 18px 20px;
   z-index: 200;
   display: flex;
   justify-content: flex-start;
@@ -282,12 +285,17 @@ body {
   cursor: pointer;
   z-index: 202;
   padding: 10px;
-  border-radius: 8px;
-  transition: background 0.3s ease;
+  border-radius: 12px;
+  background: rgba(8, 8, 14, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .hamburger-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
 }
 
@@ -322,7 +330,7 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  width: 380px;
+  width: min(380px, 88vw);
   height: 100vh;
   background-color: #08080a;
   border-right: 1.5px solid rgba(255, 255, 255, 0.8);
@@ -385,6 +393,7 @@ body {
 /* --- Secciones de Scroll Único --- */
 .landing-page {
   min-height: 100vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -466,6 +475,7 @@ body {
 
 .hero-logotipo {
   width: clamp(260px, 42vw, 640px);
+  max-width: 100%;
   height: auto;
   display: block;
   margin: 10px auto;
@@ -521,14 +531,16 @@ body {
 }
 
 .section-title-big {
-  font-size: 3rem;
+  font-size: clamp(1.85rem, 6vw, 3rem);
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: clamp(1px, 0.4vw, 3px);
   text-align: center;
+  max-width: 100%;
+  word-break: break-word;
 }
 
 .section-title {
-  font-size: 2rem;
+  font-size: clamp(1.45rem, 4.5vw, 2rem);
   font-weight: 900;
   color: #fff;
   margin-bottom: 30px;
@@ -554,7 +566,8 @@ body {
   position: relative;
   width: 100%;
   max-width: 1150px;
-  height: 120px;
+  height: auto;
+  min-height: 90px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -922,16 +935,19 @@ body {
 
 .qs-main-header {
   max-width: 950px;
+  width: 100%;
   text-align: center;
   margin-bottom: 35px;
 }
 
 .qs-intro {
   max-width: 680px;
+  width: 100%;
   margin: 20px auto 0;
-  color: #8d8d9c;
+  color: #b5b5c6;
   font-size: .95rem;
   line-height: 1.7;
+  padding: 0 6px;
 }
 
 .qs-card {
@@ -947,6 +963,7 @@ body {
   transition: border-color 0.35s ease, box-shadow 0.35s ease;
   padding: 30px;
   text-align: left;
+  width: 100%;
 }
 
 .qs-card::before {
@@ -1248,6 +1265,7 @@ body {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   clip-path: none !important;
   margin-bottom: 20px;
+  width: 100%;
 }
 
 .card-badge-cyan {
@@ -1694,6 +1712,22 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 }
 
 @media (max-width: 768px) {
+  .navbar {
+    padding: 12px 14px;
+  }
+  .hamburger-btn {
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    gap: 5px;
+  }
+  .hamburger-line {
+    width: 22px;
+    height: 2.5px;
+  }
+  .landing-page {
+    padding: 78px 14px 60px;
+  }
   .reveal {
     opacity: 1 !important;
     visibility: visible !important;
@@ -1728,17 +1762,34 @@ textarea.form-control { resize: vertical; min-height: 100px; }
     border-radius: 20px !important;
   }
   .stat-card-centered {
-    padding: 25px 20px !important;
+    padding: 26px 20px 30px 20px !important;
   }
   .stat-card-grid {
     grid-template-columns: 1fr !important;
-    gap: 20px;
+    gap: 18px;
+    text-align: center;
+  }
+  .stat-right {
+    text-align: center;
   }
   .stat-divider {
     width: 100%;
     height: 1px;
     background: linear-gradient(to right, transparent, rgba(255, 0, 127, 0.4), transparent);
-    margin: 5px 0;
+    margin: 2px 0;
+  }
+  .qs-mv-horizontal-container {
+    gap: 20px;
+  }
+  .mv-h-content {
+    padding: 22px 22px 26px 22px !important;
+  }
+  .mv-h-content h3 {
+    font-size: 1.25rem !important;
+  }
+  .mv-h-content p {
+    font-size: 0.92rem;
+    line-height: 1.65;
   }
   .multimedia-section-title {
     margin: 70px auto 30px auto !important;
